@@ -9,6 +9,7 @@ build/
 
 /src/main/resources/images/profile_pics/**
 application.properties
+.env
 
 ### STS ###
 .apt_generated

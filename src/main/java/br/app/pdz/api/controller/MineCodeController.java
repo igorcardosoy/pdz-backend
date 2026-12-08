@@ -1,7 +1,7 @@
 package br.app.pdz.api.controller;
 
 
-import br.app.pdz.api.dto.MineAccountCredentialsDTO;
+import br.app.pdz.api.dto.MineAccountDTO;
 import br.app.pdz.api.dto.MineAccountRequest;
 import br.app.pdz.api.dto.MineEmailRequest;
 import br.app.pdz.api.dto.MineCodeDTO;
@@ -39,8 +39,8 @@ public class MineCodeController {
     }
 
     @GetMapping("/accounts")
-    public ResponseEntity<List<MineAccountCredentialsDTO>> getAllAccounts() {
-        List<MineAccountCredentialsDTO> accounts = mineCodeService.getAllAccountCredentials();
+    public ResponseEntity<List<MineAccountDTO>> getAllAccounts() {
+        List<MineAccountDTO> accounts = mineCodeService.getAllAccounts();
         return ResponseEntity.ok(accounts);
     }
 }

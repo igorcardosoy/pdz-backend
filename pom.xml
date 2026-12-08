@@ -125,6 +125,12 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <!-- Em ambientes sem rota IPv6, o JVM tenta o endereço AAAA primeiro e
+                         falha com "Network is unreachable" em vez de cair para IPv4.
+                         Aplica-se apenas ao spring-boot:run (dev), não ao jar empacotado. -->
+                    <jvmArguments>-Djava.net.preferIPv4Stack=true</jvmArguments>
+                </configuration>
             </plugin>
 
         </plugins>

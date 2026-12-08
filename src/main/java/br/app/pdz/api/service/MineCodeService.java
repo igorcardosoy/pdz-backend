@@ -1,6 +1,6 @@
 package br.app.pdz.api.service;
 
-import br.app.pdz.api.dto.MineAccountCredentialsDTO;
+import br.app.pdz.api.dto.MineAccountDTO;
 import br.app.pdz.api.dto.MineAccountRequest;
 import br.app.pdz.api.dto.MineEmailRequest;
 import br.app.pdz.api.dto.MineCodeDTO;
@@ -12,7 +12,6 @@ import org.springframework.stereotype.Service;
 
 import java.time.Duration;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 public class MineCodeService {
@@ -57,10 +56,9 @@ public class MineCodeService {
         }
     }
 
-    public List<MineAccountCredentialsDTO> getAllAccountCredentials() {
-        List<MineAccount> accounts = mineAccountRepository.findAll();        // Converte a entidade do banco para o DTO que contém apenas email e senha
-        return accounts.stream()
-                .map(account -> new MineAccountCredentialsDTO(account.getEmail(), account.getPassword()))
-                .collect(Collectors.toList());
+    public List<MineAccountDTO> getAllAccounts() {
+        return mineAccountRepository.findAll().stream()
+                .map(account -> new MineAccountDTO(account.getEmail()))
+                .toList();
     }
 }

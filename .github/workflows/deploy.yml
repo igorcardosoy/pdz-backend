@@ -16,19 +16,26 @@ jobs:
 
     steps:
       - name: Checkout branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ inputs.branch }}
 
       - name: Deploy via SSH
-        uses: appleboy/ssh-action@v1.0.3
+        uses: appleboy/ssh-action@029f5b4aeeeb58fdfe1410a5d17f967dacf36262
+        env:
+          SPRING_DATASOURCE_PASSWORD: ${{ secrets.SPRING_DATASOURCE_PASSWORD }}
+          JACKETT_API_KEY: ${{ secrets.JACKETT_API_KEY }}
         with:
           host: ${{ vars.SERVER_HOST }}
           port: ${{ vars.SERVER_PORT }}
           username: ${{ vars.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
+          envs: SPRING_DATASOURCE_PASSWORD,JACKETT_API_KEY
           script: |
             set -euo pipefail
+            : "${SPRING_DATASOURCE_PASSWORD:?Set the SPRING_DATASOURCE_PASSWORD GitHub secret}"
+            : "${JACKETT_API_KEY:?Set the JACKETT_API_KEY GitHub secret}"
+            umask 077
             cd "${{ vars.SERVER_APP_PATH }}"
             git fetch origin "${{ inputs.branch }}"
             if git show-ref --verify --quiet "refs/heads/${{ inputs.branch }}"; then
@@ -41,13 +48,13 @@ jobs:
             cat > .env <<EOF
             SPRING_DATASOURCE_URL=${{ vars.SPRING_DATASOURCE_URL }}
             SPRING_DATASOURCE_USERNAME=${{ vars.SPRING_DATASOURCE_USERNAME }}
-            SPRING_DATASOURCE_PASSWORD=${{ vars.SPRING_DATASOURCE_PASSWORD }}
+            SPRING_DATASOURCE_PASSWORD=${SPRING_DATASOURCE_PASSWORD}
             LOGTO_ISSUER_URI=${{ vars.LOGTO_ISSUER_URI }}
             LOGTO_AUDIENCE=${{ vars.LOGTO_AUDIENCE }}
             LOGTO_ROLES_CLAIM=${{ vars.LOGTO_ROLES_CLAIM }}
             PDZ_FRONTEND_ORIGINS=${{ vars.PDZ_FRONTEND_ORIGINS }}
             JACKETT_API_URL=${{ vars.JACKETT_API_URL }}
-            JACKETT_API_KEY=${{ vars.JACKETT_API_KEY }}
+            JACKETT_API_KEY=${JACKETT_API_KEY}
             JACKETT_EXCLUDED_CATEGORIES=${{ vars.JACKETT_EXCLUDED_CATEGORIES }}
             EOF
 
